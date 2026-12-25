@@ -112,7 +112,7 @@ npm run example:user-storage -- <console-ip>
 - **Sometimes you can just be unlucky**: typically maybe you won't alias, a reboot can help in that case
 - **Hang on verifying the adress**: that can happen, just hard reboot
 - **Multiple fail attempts after restart**: that can happen too, just play with the heap: air plane mode on and off while in game, waiting a bit in the menu, stuff like that can help
-- **`You just Civ Sevened your machine in 7.0 s (1 burst), congrats!`**: the exploit succeeded and the elevated session is available as `globalThis.fspSrv` for follow-up payloads. The burst count says how many pages the sweep had to hold.
+- **`You just Civ Sevened your machine in 7.0 s, congrats!`**: the exploit succeeded and the elevated session is available as `globalThis.fspSrv` for follow-up payloads.
 - **`The heap window sits N pages above the shot band`**: the gate is draining the level before the attempts, read-fill first, then committed write cycles. A cap that never comes down to the band still lets the attempts run, with the verdict on the log. If they all miss, relaunch the game: its next fresh boot starts in the band.
 - **`Cache alias readback=original · miss=total`** (a short): the write stopped below the array, which proves the run is bigger than the entry assumed. The next attempt holds one more page. Six full shorts mean the run is past the attempt budget: relaunch the game for a fresh boot.
 - **`replay=1/2` in the `ATTEMPT STATE` line**: the shot aliased but the address stage found no plan, so the same configuration is rebuilt instead of moving to the next schedule entry.

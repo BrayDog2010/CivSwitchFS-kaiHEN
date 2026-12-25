@@ -179,7 +179,9 @@ function parseArgs(args) {
         template: TEMPLATE,
         rebuild: true,
         debugPayload: false,
-        minifyPayload: false,
+        /* Minified by default: the readable payload sits 4,976 bytes under the 500 KB limit. */
+        minifyPayload: true,
+        minifyPayloadSpecified: false,
         payloadModeSpecified: false,
         relayHost: "",
         relayPort: 0,
@@ -201,6 +203,13 @@ function parseArgs(args) {
 
         if (arg === "--minify-payload") {
             options.minifyPayload = true;
+            options.minifyPayloadSpecified = true;
+            options.payloadModeSpecified = true;
+            continue;
+        }
+
+        if (arg === "--no-minify-payload") {
+            options.minifyPayload = false;
             options.payloadModeSpecified = true;
             continue;
         }
@@ -252,7 +261,7 @@ function parseArgs(args) {
 
     if (positional.length !== 1) {
         throw new Error("Usage: npm run persist -- <SWITCH_IP> [--port 9026] [--no-build] [--relay <pc-ip>] [--relay-port <port>] " +
-            "[--minify-payload | --debug-payload] [--bootstrap path] [--template path]");
+            "[--minify-payload | --no-minify-payload | --debug-payload] [--bootstrap path] [--template path]");
     }
 
     if (!Number.isInteger(options.port) || options.port < 1 ||
@@ -260,8 +269,12 @@ function parseArgs(args) {
         throw new Error("Invalid port");
     }
 
-    if (options.debugPayload && options.minifyPayload) {
-        throw new Error("Choose either --debug-payload or --minify-payload");
+    if (options.debugPayload) {
+        if (options.minifyPayloadSpecified) {
+            throw new Error("Choose either --debug-payload or --minify-payload");
+        }
+
+        options.minifyPayload = false;
     }
 
     if (options.payloadModeSpecified && !options.rebuild) {

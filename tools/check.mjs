@@ -14,7 +14,7 @@ import {
     CORE_DIR,
     CORE_FILES,
     CORE_GLOBALS,
-    coreBindingNames,
+    coreApiNames,
     MAX_PAYLOAD_BYTES,
     ROOT,
     SRC_DIR
@@ -51,7 +51,7 @@ for (const file of CORE_FILES) {
  * Every coreRuntime property a payload module uses has to exist in the injected
  * core. That way a removed core helper fails here instead of on the console.
  */
-const availableBindings = new Set([...coreBindingNames(), ...CORE_GLOBALS]);
+const availableBindings = new Set([...coreApiNames(), ...CORE_GLOBALS]);
 const payloadFiles = [
     path.join(SRC_DIR, "core.js"),
     path.join(SRC_DIR, "core", "steps", "setup.mjs"),
