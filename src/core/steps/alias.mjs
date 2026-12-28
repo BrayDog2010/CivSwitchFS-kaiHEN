@@ -1102,7 +1102,7 @@ export async function installCacheAlias({
                     trackRange(stepMarginRange, wResult.marginUsRaw);
 
                     /*
-                     * A Commit that did not return 0 leaves the 7 MiB dirty write
+                     * A Commit that did not return 0 leaves the 3 MiB dirty write
                      * outstanding. Rewriting the file for another attempt would push
                      * the save past its dirty cap and can poison the FS session until
                      * reboot, so this ends the whole alias instead of retrying.
